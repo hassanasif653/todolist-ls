@@ -1,88 +1,126 @@
-📝 Responsive Todo List
+# 智能便签管理系统
 
-A simple, stylish, and responsive Todo List web app built using HTML, CSS, and JavaScript.
+一个现代化的便签管理应用，支持任务管理、时间提醒、数据统计等功能。
 
-This app allows users to add, update, and delete tasks while offering a clean UI with smooth animations and now supports persistent storage via localStorage.
+## 功能特性
 
-🚀 Features
+### 便签管理功能
+- ✅ **便签搜索**：支持标题与内容的关键词模糊匹配，实时搜索反馈，搜索结果高亮显示
+- ✅ **时间设置**：集成可视化日期时间选择器，支持截止时间设置
+- ✅ **便签编辑**：创建、编辑、删除完整操作流程，支持状态标记（进行中/已完成）
+- ✅ **任务提醒**：截止时间前10分钟任务卡片脉动红光动画，实时倒计时显示
+- ✅ **本地通知**：浏览器通知权限管理，全息风格弹窗提醒
+- ✅ **声音反馈**：通知音效可配置，用户声音开关控制
 
-✅ Add new tasks
-✅ Update existing tasks
-✅ Delete tasks
-✅ Tasks saved in localStorage (persist after refresh)
-✅ Responsive design (Desktop 💻, Tablet 📱, and Mobile 📱)
-✅ Stylish gradient background with glassmorphism effect
-✅ Smooth hover & transition animations
+### 数据统计面板
+- ✅ **核心数据指标**：今日完成任务数、总任务数、任务完成率
+- ✅ **可视化图表**：环形进度条，支持百分比显示与动画效果
+- ✅ **自动刷新**：统计数据实时更新，数据变化动画过渡
 
-## Live Demo
+## 技术栈
 
-Check it out here: [Responsive Todo List App • Live Demo](https://todolist-js-hassan.netlify.app/)
+- **前端框架**：原生 JavaScript
+- **构建工具**：Vite
+- **样式**：CSS3 (Flexbox, Grid, 动画)
+- **字体**：Google Fonts (Inter)
+- **图标**：Font Awesome 6.4.0
+- **测试**：Playwright
 
-🛠️ Technologies Used
+## 安装与运行
 
-HTML5 – Structure
+### 1. 安装依赖
 
-CSS3 – Styling (responsive + modern UI)
+```bash
+npm install
+```
 
-JavaScript (Vanilla JS) – Functionality and localStorage integration
+### 2. 启动开发服务器
 
-📂 Project Structure
-📦 todo-list
- ┣ 📜 index.html       # Main HTML file
- ┣ 📜 style.css        # Styling & responsive design
- ┣ 📜 script.js        # Todo logic (Add, Update, Delete, Save to localStorage)
- ┗ 📜 README.md        # Project documentation
+```bash
+npm run dev
+```
 
-⚡ How It Works
+服务器将在 `http://localhost:53193` 启动
 
-Enter a task in the input field and click Add ➕
+### 3. 生产构建
 
-Task is added to the list with Delete ❌ and Update ✏️ options
+```bash
+npm run build
+```
 
-Click Update, modify the task in the input, and confirm the update
+构建产物将生成在 `build/` 目录
 
-All tasks are saved to localStorage, so they remain after refreshing or reopening the page
+### 4. 预览生产构建
 
-📱 Responsive Design
+```bash
+npm run preview
+```
 
-Desktop: Full-width centered container
+## 测试
 
-Tablet: Adaptive layout with comfortable spacing
+### 1. 安装 Playwright 浏览器
 
-Mobile: Stacked layout with touch-friendly controls
+```bash
+npx playwright install
+```
 
-🔧 Installation
+### 2. 运行测试
 
-Clone the repository:
+```bash
+npm test
+```
 
-git clone https://github.com/hassanasif653/TO-DO-APP.git
+## 项目结构
 
+```
+todolist-ls/
+├─ build/                # 生产构建产物
+├─ public/               # 静态资源
+├─ src/                  # 源代码
+│  ├─ scripts/           # JavaScript 文件
+│  │  └─ app.js          # 主应用逻辑
+│  ├─ styles/            # CSS 文件
+│  │  └─ main.css        # 主样式文件
+│  └─ index.html         # 主 HTML 文件
+├─ tests/                # 测试文件
+│  └─ app.spec.js        # Playwright 测试脚本
+├─ vite.config.js        # Vite 配置
+├─ package.json          # 项目配置
+└─ README.md             # 项目说明
+```
 
-Open the index.html file in any modern browser
+## 使用说明
 
-🌟 Future Improvements
+### 添加便签
+1. 在标题输入框中输入便签标题
+2. 在内容输入框中输入便签内容（可选）
+3. 选择截止时间（可选）
+4. 点击「添加便签」按钮
 
- Add localStorage to save tasks permanently ✅
+### 编辑便签
+1. 点击便签标题或编辑图标
+2. 在顶部的输入框中修改内容
+3. 点击「添加便签」按钮保存修改
 
- Add categories/tags for tasks
+### 标记完成
+点击便签右上角的勾选图标，便签将显示为已完成状态
 
- Add dark/light mode toggle 🌙☀️
+### 删除便签
+点击便签右上角的删除图标，确认后删除便签
 
- Add drag & drop task reordering
+### 搜索便签
+在搜索框中输入关键词，系统将实时筛选匹配的便签
 
-🙌 Contributing
+### 声音设置
+点击右上角的声音开关，可开启/关闭通知音效
 
-Contributions are welcome!
+## 浏览器支持
 
-Fork the repository 🍴
+- Chrome (推荐)
+- Firefox
+- Safari
+- Edge
 
-Create a new branch:
+## 许可证
 
-git checkout -b feature-xyz
-
-
-Commit and push your changes
-
-Open a Pull Request
-
-✨ Made with ❤️ using HTML, CSS, and JavaScript
+MIT

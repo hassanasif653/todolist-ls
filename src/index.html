@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能便签管理系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-sticky-note"></i> 智能便签管理系统</h1>
+                <div class="notification-settings">
+                    <label class="switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span>声音提醒</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="搜索便签标题或内容...">
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">今日完成</div>
+                            <div class="stat-value" id="todayCompleted">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">总任务数</div>
+                            <div class="stat-value" id="totalTasks">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">完成率</div>
+                            <div class="stat-value" id="completionRate">0%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-ring">
+                        <svg class="progress-ring-svg" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage" id="progressPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="add-note-section">
+                <div class="note-form">
+                    <input type="text" id="noteTitle" placeholder="便签标题...">
+                    <textarea id="noteContent" placeholder="便签内容..."></textarea>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="datetime-local" id="noteDeadline">
+                        </div>
+                        <button class="btn btn-primary" onclick="addNote()">
+                            <i class="fas fa-plus"></i> 添加便签
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="notes-section">
+                <div class="notes-grid" id="notesGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/scripts/app.js"></script>
+</body>
+</html>
